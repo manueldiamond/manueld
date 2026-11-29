@@ -8,16 +8,39 @@
 	import Lenis from 'lenis';
 	import 'lenis/dist/lenis.css';
 	import { onMount } from 'svelte';
+	import { afterNavigate, onNavigate } from '$app/navigation';
 
 	let { children } = $props();
+
+	let lenis: Lenis | undefined;
 
 	// Smooth wheel scrolling across the site. Touch keeps the native feel.
 	onMount(() => {
 		if (prefersReducedMotion()) return;
 
-		const lenis = new Lenis({ autoRaf: true, lerp: 0.12, anchors: true });
+		lenis = new Lenis({ autoRaf: true, lerp: 0.12, anchors: true });
 
-		return () => lenis.destroy();
+		return () => lenis?.destroy();
+	});
+
+	// Pages fold into one another: the old page tips back and away while the next rises in.
+	onNavigate((navigation) => {
+		if (!document.startViewTransition || prefersReducedMotion()) return;
+
+		if (navigation.from?.url.pathname === navigation.to?.url.pathname) return;
+
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
+		});
+	});
+
+	// Lenis keeps its own scroll target; line it up with where the router left the page.
+	afterNavigate(() => {
+		lenis?.resize();
+		lenis?.scrollTo(window.scrollY, { immediate: true, force: true });
 	});
 </script>
 

@@ -53,7 +53,7 @@
 						<Briefcase class="opacity-80" />
 					</div>
 				</a>
-				<a href="#contact" class="button">
+				<a href="/contact" class="button">
 					<div class="centered gap-2">
 						<span>Get in touch</span>
 						<ArrowRight class="" />

@@ -4,7 +4,8 @@
 	import Buzzbanner from '$lib/components/Buzzbanner.svelte';
 	import AboutSection from '$lib/components/AboutSection.svelte';
 	import TechstackCard from '$lib/components/TechstackCard.svelte';
-	import ContactSection from '$lib/components/ContactSection.svelte';
+	import Footer from '$lib/components/Footer.svelte';
+	import ScrollNext from '$lib/components/ScrollNext.svelte';
 	import Navbar from '$lib/components/Navbar.svelte';
 </script>
 
@@ -18,5 +19,6 @@
 	<ProjectsSection />
 	<AboutSection />
 	<TechstackCard />
-	<ContactSection />
+	<Footer />
+	<ScrollNext href="/about" label="Read the full story" kicker="Next: About" />
 </main>

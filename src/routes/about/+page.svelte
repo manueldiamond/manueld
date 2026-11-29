@@ -6,15 +6,13 @@
 		ArrowLeft,
 		ArrowRight,
 		Briefcase,
-		HandCoins,
-		Mail,
 		X,
 		ZoomIn,
 		ZoomOut
 	} from 'lucide-svelte';
 	import Boxx from '$lib/components/Boxx.svelte';
-	import { SiC, SiRaylib, SiRust, SiYoutube } from '@icons-pack/svelte-simple-icons';
-	import { contact } from '$lib/constants/contact';
+	import { SiC, SiRaylib, SiRust } from '@icons-pack/svelte-simple-icons';
+	import ScrollNext from '$lib/components/ScrollNext.svelte';
 	import { projects } from '$lib/constants/projects';
 	import { prefersReducedMotion } from '$lib/utils/inView';
 
@@ -176,13 +174,12 @@
 			{
 				id: 'contract',
 				years: '2025 to 2026',
-				title: 'Faster, without cutting corners',
+				title: 'Contract work',
 				text: [
 					'After graduating with a First Class BSc in Computer Science from Central University, Ghana, I joined my first company, then moved to contract work across several products.',
-					'I spend a lot of time learning where AI tools save real time and where they cost it. The goal is balance: shipping sooner while keeping the quality and value the client is paying for. Along the way I built tools for my own workflow, including a screenshot and annotation app for macOS and a voice app for macOS and iOS.'
+					'Along the way I built tools for my own workflow, including a screenshot and annotation app for macOS and a voice app for macOS and iOS.'
 				],
 				tags: ['TypeScript', 'Node.js', 'Expo', 'Laravel', 'Cloudflare', 'Swift'],
-				link: { href: '/ai', label: 'My development workflow' },
 				rows: [
 					[
 						{
@@ -221,24 +218,6 @@
 			}
 		] satisfies Era[]
 	).map((era) => ({ ...era, rows: dual(era.rows) }));
-
-	const watching = [
-		{
-			title: 'If you want 2026 to be the best year of your life, please watch this video',
-			length: '7 hours 30 minutes',
-			url: 'https://www.youtube.com/watch?v=vhOV_Od0A3M'
-		},
-		{
-			title: 'The Ultimate Sales Training for 2026',
-			length: '2 hours 34 minutes',
-			url: 'https://www.youtube.com/watch?v=StVqS0jD7Ls'
-		},
-		{
-			title: "If I Wanted To Grow An Audience In 2026, I'd Do This",
-			length: '2 hours 40 minutes',
-			url: 'https://www.youtube.com/watch?v=Jmkq5RLjm0U'
-		}
-	];
 
 	// Scroll-driven carousels: each era pins while vertical scroll moves its rails sideways.
 	let travel = $state<number[][]>(eras.map((e) => e.rows.map(() => 0)));
@@ -463,7 +442,7 @@
 					moved into web development in 2023, and now work on contract across several products.
 				</p>
 				<div class="flex flex-col gap-2 sm:flex-row">
-					<a href="/#contact" class="pri-button">
+					<a href="/contact" class="pri-button">
 						<div class="centered gap-2">
 							Get in touch
 							<ArrowRight />
@@ -678,66 +657,8 @@
 		</div>
 	</section>
 
-	<!-- Business: the other half of the plan. -->
-	<section class="era relative overflow-hidden py-24 sm:py-32">
-		<div aria-hidden="true" class="emboss pointer-events-none absolute top-6 -right-10">
-			<HandCoins size={440} strokeWidth={1} />
-		</div>
-		<div
-			class="relative container mx-auto grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]"
-		>
-			<div>
-				<p class="text-sm text-cream/60">Business</p>
-				<h2 class="mt-2 text-3xl text-cream sm:text-4xl">Building things people pay for</h2>
-				<p class="mt-5 leading-[190%] text-cream/80 md:text-lg">
-					Moving from game development to web development was a financial decision. Now I want both
-					to pay: services for clients, games for players and products of my own. If people will pay
-					for something, it is useful to them.
-				</p>
-				<p class="mt-4 leading-[190%] text-cream/80 md:text-lg">
-					So I am learning how businesses create value: offers, sales and the decisions behind them.
-					I spend a lot of time with long-form talks from people who learned it the hard way.
-				</p>
-			</div>
-			<ul class="space-y-3 self-end">
-				{#each watching as video}
-					<li>
-						<a
-							href={video.url}
-							target="_blank"
-							rel="noopener"
-							class="button flex min-h-11 items-start gap-3 text-left"
-						>
-							<SiYoutube size={20} class="mt-0.5 shrink-0" />
-							<span>
-								<span class="block">{video.title}</span>
-								<span class="text-sm opacity-60">Alex Hormozi, {video.length}</span>
-							</span>
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</div>
-	</section>
-
-	<section
-		class="container mx-auto flex flex-col items-start gap-5 border-t border-pewter/30 py-20"
-	>
-		<h2 class="text-3xl text-cream sm:text-4xl">Work with me</h2>
-		<p class="max-w-xl text-cream/70">
-			Web and mobile applications, and workflow automation. Currently open to new work.
-		</p>
-		<div class="flex flex-col gap-2 sm:flex-row">
-			<a href="/#contact" class="pri-button">
-				<span class="centered gap-2">Send a message <ArrowRight class="size-5" /></span>
-			</a>
-			<a href="mailto:{contact.email}" class="button">
-				<span class="centered gap-2"><Mail class="size-5" /> {contact.email}</span>
-			</a>
-		</div>
-	</section>
-
 	<Footer />
+	<ScrollNext href="/contact" label="Get in touch" kicker="Next: Contact" />
 </main>
 
 {#if viewer}
