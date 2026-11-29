@@ -15,6 +15,7 @@ export const contactDetails = [
 		wide: true
 	},
 	{ url: 'tel:+233539512886', icon: Phone, label: '(+233) 53 951 2886' },
+	{ url: 'tel:+233206293452', icon: Phone, label: '(+233) 20 629 3452' },
 	{ url: 'https://wa.me/+233539512886', icon: SiWhatsapp, label: 'Whatsapp' },
 	{ url: 'https://x.com/manuel_diamond', icon: SiX, label: '@manuel_diamond' },
 	{ url: 'https://github.com/manueldiamond', icon: SiGithub, label: 'manueldiamond' },

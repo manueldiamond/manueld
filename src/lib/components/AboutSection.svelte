@@ -1,6 +1,5 @@
 <script>
 	import { aboutSections } from '$lib/constants/about';
-	import { FileIcon } from 'lucide-svelte';
 	import { reveal } from '$lib/utils/inView';
 </script>
 
@@ -59,14 +58,6 @@
 							{@html about.content.join('<br />')}
 						</p>
 					{/each}
-				</div>
-				<div class="my-6 flex gap-2 flex-col sm:flex-row">
-					<a href="/me/manuel-diamond-cv.pdf" class="block pri-button">
-						<div class="centered gap-2">
-							Download Full CV
-							<FileIcon class="" />
-						</div>
-					</a>
 				</div>
 			</div>
 			<div class="gap-[6px] flex-2 hidden lg:flex centered drop-shadow-xl drop-shadow-black">

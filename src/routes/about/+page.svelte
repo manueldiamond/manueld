@@ -123,10 +123,10 @@
 			},
 			{
 				id: 'web',
-				years: '2023',
+				years: '2022 to 2023',
 				title: 'Into web development',
 				text: [
-					'I learned React and moved into web development. My first professional build was an internship project for FirstBank under ITANDT Solutions. I rebuilt BRS in React to learn it.'
+					'In 2022 I learned React and moved into web development, and rebuilt BRS in React to learn it. In 2023 came my first professional build: an internship project for FirstBank under ITANDT Solutions.'
 				],
 				tags: ['React', 'JavaScript', 'HTML', 'CSS'],
 				rows: [
@@ -439,7 +439,7 @@
 				<h1 class="text-5xl font-medium text-cream">About</h1>
 				<p class="mt-4 mb-10 text-base font-medium text-pewter lg:max-w-[520px]">
 					Self-taught programmer with roots in game development. I started making games in 2016,
-					moved into web development in 2023, and now work on contract across several products.
+					moved into web development in 2022, and now work on contract across several products.
 				</p>
 				<div class="flex flex-col gap-2 sm:flex-row">
 					<a href="/contact" class="pri-button">
