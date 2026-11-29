@@ -23,16 +23,21 @@
 
 	let pane: HTMLElement | null = null;
 
-	// Scanlines and glare on the glass are off by default; a tiny switch on the case turns them on.
-	let crt = $state(false);
+	// The CRT glass is on by default; a tiny switch on the case turns it off.
+	let crt = $state(true);
 
 	onMount(() => {
 		try {
-			crt = localStorage.getItem('pc-crt') === '1';
+			crt = localStorage.getItem('pc-crt') !== '0';
 		} catch {
-			// Storage blocked: stay off.
+			// Storage blocked: stay on.
 		}
 	});
+
+	// Jump past the projects to the next section instead of scrolling the whole list.
+	function skip() {
+		scrollTo({ top: absTop() + section.offsetHeight, behavior: 'smooth' });
+	}
 
 	function setCrt(on: boolean) {
 		crt = on;
@@ -217,6 +222,11 @@
 				</div>
 			</div>
 		</div>
+
+		<button type="button" class="skip" onclick={skip}>
+			Skip to next section
+			<span aria-hidden="true" class="skip-arrow">↓</span>
+		</button>
 	</div>
 </section>
 
@@ -261,7 +271,46 @@
 		background: #17181a;
 		isolation: isolate;
 	}
-	/* CRT glass: faint scanlines, a vignette and a glare streak. Kept light so text stays crisp. */
+	/* CRT glass: scanlines, an RGB phosphor mask, a vignette, a glare streak and a faint
+	   flicker. Kept light so text stays crisp. */
+	.pc-screen.crt::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 49;
+		pointer-events: none;
+		background: repeating-linear-gradient(
+			90deg,
+			rgb(255 40 40 / 0.035) 0 1px,
+			rgb(40 255 90 / 0.03) 1px 2px,
+			rgb(60 90 255 / 0.035) 2px 3px
+		);
+		mix-blend-mode: screen;
+		animation: crt-flicker 6s steps(1) infinite;
+	}
+	@keyframes crt-flicker {
+		0%,
+		100% {
+			opacity: 1;
+		}
+		47% {
+			opacity: 0.75;
+		}
+		48% {
+			opacity: 1;
+		}
+		81% {
+			opacity: 0.85;
+		}
+		82% {
+			opacity: 1;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.pc-screen.crt::before {
+			animation: none;
+		}
+	}
 	.pc-screen.crt::after {
 		content: '';
 		position: absolute;
@@ -274,6 +323,34 @@
 			radial-gradient(120% 90% at 50% 50%, transparent 62%, rgb(0 0 0 / 0.45) 100%),
 			repeating-linear-gradient(0deg, rgb(0 0 0 / 0.07) 0 1px, transparent 1px 3px);
 		box-shadow: inset 0 0 40px rgb(0 0 0 / 0.55);
+	}
+	.skip {
+		position: absolute;
+		bottom: 2px;
+		left: 50%;
+		translate: -50% 0;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 4px 12px;
+		font-size: 12px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: rgb(255 255 255 / 0.5);
+		opacity: var(--pc-intro, 1);
+		transition: color 0.2s;
+	}
+	.skip:hover,
+	.skip:focus-visible {
+		color: var(--color-cream);
+	}
+	.skip-arrow {
+		animation: skip-bob 1.6s ease-in-out infinite;
+	}
+	@keyframes skip-bob {
+		50% {
+			translate: 0 3px;
+		}
 	}
 	/* Sits inside the case's bottom edge; never taller than the 7px edge, so the bezel keeps its size. */
 	.crt-toggle {

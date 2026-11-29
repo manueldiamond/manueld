@@ -69,4 +69,9 @@ max-sm:absolute right-0 top-12
 			<Boxx count={24} tilt />
 		</div>
 	</div>
+	<!-- Fades the hero into the page so the clipped shapes don't end on a hard line. -->
+	<div
+		aria-hidden="true"
+		class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[28%] bg-linear-to-b from-transparent via-mblack/70 to-mblack"
+	></div>
 </section>
