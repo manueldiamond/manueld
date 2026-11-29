@@ -118,17 +118,6 @@ export const projects: Project[] = [
 		]
 	},
 	{
-		name: 'National Scale Project',
-		description:
-			'Worked on a national-level project involving an ecosystem of 20+ unified communication systems. Project details are hidden due to confidentiality.',
-		tags: ['National Scale', 'Unified Communications', 'Confidential'],
-		client: { name: 'Confidential' },
-		clientLabel: 'Client',
-		images: [],
-		techstack: ['Java', 'Spring Boot', 'Python', 'Django', 'React', 'TypeScript'],
-		confidential: true
-	},
-	{
 		name: 'BridgeX Mobile App',
 		description:
 			'A services marketplace that allows users to request services, find work and connect with local artisans nearby. Features realtime notifications and location tracking. ',
@@ -510,7 +499,7 @@ export const projects: Project[] = [
 	{
 		name: 'FirstBank Online Money Transfer',
 		description:
-			"A demo website for FirstBank's cross country money transfer system. It included an admin Dashboard with  Developed under ITANDT Solutions in 2023.",
+			"A demo website for FirstBank's cross country money transfer system. It included an admin dashboard. Built during an internship at ITANDT Solutions in 2023.",
 		client: { name: 'ITANDT Solutions', url: 'https://itandtsolutions.net' },
 		clientLabel: 'Built under',
 		tags: ['Website', 'Admin Dashboard'],

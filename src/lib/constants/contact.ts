@@ -24,5 +24,5 @@ export const contactDetails = [
 		icon: SiInstagram,
 		label: '@manuel.diamond'
 	},
-	{ url: 'https://www.youtube.com/channel/@manueldiamond', icon: SiYoutube, label: 'YouTube' }
+	{ url: 'https://www.youtube.com/@manueldiamond', icon: SiYoutube, label: 'YouTube' }
 ];

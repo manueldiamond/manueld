@@ -2,14 +2,7 @@
 	import { onMount, tick, type Component } from 'svelte';
 	import Navbar from '$lib/components/Navbar.svelte';
 	import Footer from '$lib/components/Footer.svelte';
-	import {
-		ArrowLeft,
-		ArrowRight,
-		Briefcase,
-		X,
-		ZoomIn,
-		ZoomOut
-	} from 'lucide-svelte';
+	import { ArrowLeft, ArrowRight, Briefcase, X, ZoomIn, ZoomOut } from 'lucide-svelte';
 	import Boxx from '$lib/components/Boxx.svelte';
 	import { SiC, SiRaylib, SiRust } from '@icons-pack/svelte-simple-icons';
 	import ScrollNext from '$lib/components/ScrollNext.svelte';
@@ -123,15 +116,18 @@
 			},
 			{
 				id: 'web',
-				years: '2022 to 2023',
+				years: '2022 to 2024',
 				title: 'Into web development',
 				text: [
-					'In 2022 I learned React and moved into web development, and rebuilt BRS in React to learn it. In 2023 came my first professional build: an internship project for FirstBank under ITANDT Solutions.'
+					'In 2022 I learned React and moved into web development, and rebuilt BRS in React to learn it. In 2023 came my first professional build: an internship project for FirstBank under ITANDT Solutions.',
+					'I went back to ITANDT for a second internship in 2024, working on hospital, accounting and charity distribution apps, and built Tasty Chef as a university project.'
 				],
 				tags: ['React', 'JavaScript', 'HTML', 'CSS'],
 				rows: [
 					[
 						project('FirstBank Online Money Transfer', 'Internship, ITANDT Solutions'),
+						project('Gift-Beneficiary System', 'Internship, ITANDT Solutions'),
+						project('Tasty Chef', 'University project'),
 						game('brsjs', 1),
 						game('polygons', 1),
 						{
@@ -151,14 +147,11 @@
 				tags: ['Next.js', 'TypeScript', 'React Native', 'Flutter', 'Django'],
 				rows: [
 					[
-						project('Tasty Chef'),
 						project('Curve Bookings'),
 						project('Church Management System'),
 						project('Logistics Management System'),
-						project('Gift-Beneficiary System'),
 						project('TE Sites Appointment Booking System'),
 						project('Dental Website'),
-						project('Vehiville Web (v1)'),
 						{
 							...game(
 								'chrysans',
@@ -173,10 +166,11 @@
 			},
 			{
 				id: 'contract',
-				years: '2025 to 2026',
-				title: 'Contract work',
+				years: '2025 to now',
+				title: 'Engineering roles',
 				text: [
-					'After graduating with a First Class BSc in Computer Science from Central University, Ghana, I joined my first company, then moved to contract work across several products.',
+					'After graduating with a First Class BSc in Computer Science from Central University, Ghana, I joined RS Group, where I led the Vehiville frontend in a 10-person team. Alongside it I took a contract with BridgeX, building their mobile app, website, admin dashboard and backend.',
+					'In June 2026 I joined Nova Create Hub as a software engineer, and I still take on freelance projects.',
 					'Along the way I built tools for my own workflow, including a screenshot and annotation app for macOS and a voice app for macOS and iOS.'
 				],
 				tags: ['TypeScript', 'Node.js', 'Expo', 'Laravel', 'Cloudflare', 'Swift'],
@@ -199,6 +193,7 @@
 						project('RS Notify'),
 						project('AI powered Website Chatbot'),
 						project('Enterprise Resource Planning System'),
+						project('Vehiville Web (v1)'),
 						project('Vehiville Web (v2)'),
 						project('AREF 2026 Admission Portal')
 					],
@@ -218,6 +213,59 @@
 			}
 		] satisfies Era[]
 	).map((era) => ({ ...era, rows: dual(era.rows) }));
+
+	// Roles, from the CV. Plain claims a stranger can follow; no internal numbers.
+	const roles = [
+		{
+			when: 'June 2026 to now',
+			org: 'Nova Create Hub',
+			parent: 'Resource For Development',
+			role: 'Software Engineer',
+			place: 'Accra, Ghana',
+			points: []
+		},
+		{
+			when: '2025 to 2026',
+			org: 'BridgeX',
+			parent: 'Bridge and Ladder Synergy',
+			role: 'Full-Stack Software Engineer, contract',
+			place: 'Lagos, Nigeria (remote)',
+			points: [
+				'Built the iOS and Android marketplace app in React Native: switching between customer and provider, chat, live job tracking and push notifications.',
+				'Took over the backend and redesigned how its services talk to each other, so matching customers to providers got faster and background jobs retry on their own.',
+				'Built the marketing website and the admin dashboard.',
+				'Set up the build pipelines, servers and monitoring, and shipped the app to Google Play and the App Store.'
+			]
+		},
+		{
+			when: '2025 to 2026',
+			org: 'RS Group of Companies',
+			role: 'Software Engineer, Vehiville frontend lead',
+			place: 'Accra, Ghana',
+			points: [
+				'Led frontend development for Vehiville, a platform for vehicle sales, rentals and maintenance, in a 10-person engineering team.',
+				'Designed the customer, dealer and admin apps in React and TypeScript, with payments and identity checks built in.',
+				'Built RS Notify for SMS and email campaigns, and a website chatbot that answers from business content and sends leads to the CRM.',
+				'Set up ERPNext and the Linux servers it runs on.'
+			]
+		},
+		{
+			when: '2024',
+			org: 'ITANDT Solutions',
+			role: 'Web Developer Intern',
+			place: 'Lagos, Nigeria (remote)',
+			points: [
+				'Built front end and back end features for hospital management, accounting and charity distribution apps.'
+			]
+		},
+		{
+			when: 'June to October 2023',
+			org: 'ITANDT Solutions',
+			role: 'Frontend Developer Intern',
+			place: 'Lagos, Nigeria (remote)',
+			points: ['Built the screens for a FirstBank cross-border money transfer demo.']
+		}
+	];
 
 	// Scroll-driven carousels: each era pins while vertical scroll moves its rails sideways.
 	let travel = $state<number[][]>(eras.map((e) => e.rows.map(() => 0)));
@@ -439,7 +487,8 @@
 				<h1 class="text-5xl font-medium text-cream">About</h1>
 				<p class="mt-4 mb-10 text-base font-medium text-pewter lg:max-w-[520px]">
 					Self-taught programmer with roots in game development. I started making games in 2016,
-					moved into web development in 2022, and now work on contract across several products.
+					moved into web development in 2022, and now work as a software engineer at Nova Create
+					Hub.
 				</p>
 				<div class="flex flex-col gap-2 sm:flex-row">
 					<a href="/contact" class="pri-button">
@@ -625,6 +674,50 @@
 		</section>
 	{/each}
 
+	<!-- Experience: the roles behind the timeline, as on the CV. -->
+	<section class="relative py-24 sm:py-32">
+		<div class="container mx-auto">
+			<h2
+				class="mb-12 flex items-center justify-end gap-5 text-right text-3xl text-cream sm:text-4xl"
+			>
+				Experience
+				<span class="diamond-bullet"></span>
+			</h2>
+			<ol class="relative mx-auto max-w-4xl">
+				<span
+					aria-hidden="true"
+					class="absolute top-2 bottom-2 left-[7px] w-[2px] bg-linear-to-b from-carafe-light via-carafe-light/60 to-carafe/0"
+				></span>
+				{#each roles as job, i (i)}
+					<li class="relative mb-12 pl-10 last:mb-0">
+						<span aria-hidden="true" class="role-node" class:role-node--now={i === 0}></span>
+						<p class="text-sm font-semibold uppercase text-cream/50">{job.when}</p>
+						<h3 class="mt-1 text-2xl text-cream">{job.org}</h3>
+						{#if job.parent}
+							<p class="text-sm text-pewter">{job.parent}</p>
+						{/if}
+						<p class="mt-1 text-carafe-light">
+							{job.role} <span class="text-cream/40">· {job.place}</span>
+						</p>
+						{#if job.points.length}
+							<ul class="mt-4 space-y-2 leading-[180%] text-cream/80">
+								{#each job.points as point}
+									<li class="flex gap-3">
+										<span
+											aria-hidden="true"
+											class="mt-[0.7em] size-1.5 shrink-0 rotate-45 bg-pewter"
+										></span>
+										<span>{point}</span>
+									</li>
+								{/each}
+							</ul>
+						{/if}
+					</li>
+				{/each}
+			</ol>
+		</div>
+	</section>
+
 	<!-- Now: one centred card, not another era. -->
 	<section class="relative overflow-hidden py-24 sm:py-32">
 		<div
@@ -780,6 +873,22 @@
 		.shot {
 			animation: none;
 		}
+	}
+
+	.role-node {
+		position: absolute;
+		top: 6px;
+		left: 1px;
+		width: 14px;
+		height: 14px;
+		rotate: 45deg;
+		background: var(--color-mblack);
+		border: 2px solid var(--color-carafe-light);
+	}
+	.role-node--now {
+		background: var(--color-cream);
+		border-color: var(--color-cream);
+		box-shadow: 0 0 12px hsl(33.3 39.3% 95.1% / 0.45);
 	}
 
 	/* The home page's contact panel. */

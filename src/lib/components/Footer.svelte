@@ -18,7 +18,7 @@
 			icon: SiInstagram,
 			label: 'Instagram'
 		},
-		{ url: 'https://www.youtube.com/channel/@manueldiamond', icon: SiYoutube, label: 'YouTube' }
+		{ url: 'https://www.youtube.com/@manueldiamond', icon: SiYoutube, label: 'YouTube' }
 	];
 </script>
 
